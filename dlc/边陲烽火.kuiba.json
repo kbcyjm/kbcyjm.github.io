@@ -1,0 +1,552 @@
+{
+  "format": "kuiba-dlc",
+  "formatVersion": 1,
+  "meta": {
+    "id": "bianfeng",
+    "name": "边陲烽火",
+    "version": "1.0.0",
+    "author": "长夜将明制作组",
+    "description": "主线第二章之后，云烬与青黛途经灵山北境的霜叶村：一队征纹司残兵占了村口，要拿村里的烽火纹去给白珩续什么“阵引”。一段约 5–10 分钟的边地小故事。"
+  },
+  "content": {
+    "characters": [
+      {
+        "id": "dlc_bianfeng_shuangbo",
+        "name": "霜伯",
+        "title": "霜叶村里正",
+        "faction": "霜叶村",
+        "color": "#d9b98a",
+        "bio": "霜叶村的老里正，守了断烽台半辈子。他总说，烽火是给回家的人看的。"
+      },
+      {
+        "id": "dlc_bianfeng_tuya",
+        "name": "屠崖",
+        "title": "征纹司残尉",
+        "faction": "神圣联盟·残部",
+        "color": "#b9c7d6",
+        "bio": "征纹司残尉。白露城一战后带着十几号残兵退到边地，抢粮、夺烽，只为给自己换一条活路。"
+      }
+    ],
+    "skills": [
+      {
+        "id": "esk_dlc_bianfeng_cleave",
+        "name": "破阵刀",
+        "owner": "enemy",
+        "category": "攻击",
+        "element": "none",
+        "cost": 0,
+        "cooldown": 1,
+        "target": "enemy",
+        "power": 1.2,
+        "desc": "无属性伤害，30% 几率破甲 2 回合。",
+        "effects": [
+          { "kind": "damage", "target": "enemy", "element": "none", "power": 1.2 },
+          { "kind": "status", "target": "enemy", "status": "armorDown", "turns": 2, "chance": 0.3 }
+        ]
+      },
+      {
+        "id": "esk_dlc_bianfeng_wall",
+        "name": "残甲死守",
+        "owner": "enemy",
+        "category": "护盾",
+        "element": "none",
+        "cost": 0,
+        "cooldown": 3,
+        "target": "self",
+        "desc": "获得攻击力 ×100% 护盾，防御 +25% 2 回合。",
+        "effects": [
+          { "kind": "shield", "target": "self", "scale": "atk", "power": 1.0 },
+          { "kind": "buff", "target": "self", "stat": "def", "power": 0.25, "turns": 2 }
+        ]
+      },
+      {
+        "id": "esk_dlc_bianfeng_fire",
+        "name": "焚营",
+        "owner": "enemy",
+        "category": "攻击",
+        "element": "fire",
+        "cost": 0,
+        "cooldown": 3,
+        "target": "allEnemies",
+        "power": 0.85,
+        "desc": "全体炎属性伤害，40% 几率灼烧 2 回合。",
+        "effects": [
+          { "kind": "damage", "target": "allEnemies", "element": "fire", "power": 0.85 },
+          { "kind": "status", "target": "allEnemies", "status": "burn", "turns": 2, "chance": 0.4 }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "id": "w_bianfeng",
+        "name": "边烽刀",
+        "slot": "weapon",
+        "category": "凡兵",
+        "rarity": 3,
+        "element": "none",
+        "stats": { "atk": 18, "spd": 2, "crit": 0.03 },
+        "mods": { "normalBoost": 0.18 },
+        "desc": "边军守烽人传下的直刀，刀身刻着一个“守”字。兵击伤害 +18%，攻击 +18。",
+        "lore": "“烽火是给回家的人看的，不是给打仗的人看的。”——霜伯",
+        "price": 520,
+        "maxEnhance": 5
+      },
+      {
+        "id": "c_bianfeng",
+        "name": "霜叶护符",
+        "slot": "accessory",
+        "category": "佩饰",
+        "rarity": 2,
+        "element": "none",
+        "stats": { "hp": 16, "def": 4, "spd": 2 },
+        "mods": { "resist": { "fire": 0.08 } },
+        "desc": "霜叶村孩童用红绳编的护符，里头塞着一片晒干的霜叶。生命 +16，防御 +4。",
+        "price": 160
+      }
+    ],
+    "items": [
+      {
+        "id": "it_dlc_bianfeng_salve",
+        "name": "边关金创药",
+        "kind": "consumable",
+        "rarity": 2,
+        "price": 58,
+        "desc": "边军医官传下的方子，敷上伤口像被火燎了一下，随即就不疼了。战斗中为一名同伴回复 150 点生命。",
+        "tag": "药品",
+        "use": {
+          "target": "ally",
+          "effects": [{ "kind": "heal", "target": "ally", "scale": "flat", "power": 150 }],
+          "desc": "回复 150 点生命"
+        }
+      }
+    ],
+    "enemies": [
+      {
+        "id": "en_dlc_bianfeng_raider",
+        "name": "征纹司残兵",
+        "title": "断甲缺饷",
+        "element": "shadow",
+        "sprite": "e_blade",
+        "size": "normal",
+        "hp": 170,
+        "atk": 33,
+        "def": 14,
+        "spd": 18,
+        "crit": 0.05,
+        "critDmg": 1.5,
+        "weakness": ["fire", "tide"],
+        "resist": ["shadow"],
+        "skills": [
+          { "skillId": "es_slash", "weight": 3 },
+          { "skillId": "esk_dlc_bianfeng_cleave", "weight": 2 },
+          { "skillId": "es_heavy", "weight": 1 }
+        ],
+        "exp": 42,
+        "silver": 15,
+        "crystals": 2,
+        "drops": [{ "itemId": "it_dlc_bianfeng_salve", "chance": 0.35 }]
+      },
+      {
+        "id": "en_dlc_bianfeng_archer",
+        "name": "征纹司残弩手",
+        "title": "边地冷箭",
+        "element": "shadow",
+        "sprite": "e_bolt",
+        "size": "normal",
+        "hp": 140,
+        "atk": 36,
+        "def": 10,
+        "spd": 24,
+        "crit": 0.08,
+        "critDmg": 1.55,
+        "weakness": ["fire", "wind"],
+        "resist": ["shadow"],
+        "skills": [
+          { "skillId": "es_bolt", "weight": 3 },
+          { "skillId": "es_snipe", "weight": 2 }
+        ],
+        "exp": 38,
+        "silver": 13,
+        "crystals": 2
+      },
+      {
+        "id": "en_dlc_bianfeng_tuya",
+        "name": "屠崖",
+        "title": "征纹司残尉 · 断烽台之主",
+        "element": "shadow",
+        "sprite": "e_shield",
+        "size": "boss",
+        "hp": 500,
+        "atk": 40,
+        "def": 22,
+        "spd": 18,
+        "crit": 0.06,
+        "critDmg": 1.55,
+        "weakness": ["fire", "wind"],
+        "resist": ["shadow"],
+        "traits": ["enrage"],
+        "skills": [
+          { "skillId": "esk_dlc_bianfeng_cleave", "weight": 3 },
+          { "skillId": "esk_dlc_bianfeng_fire", "weight": 2 },
+          { "skillId": "esk_dlc_bianfeng_wall", "weight": 2, "maxHpPct": 60 },
+          { "skillId": "es_heavy", "weight": 2 }
+        ],
+        "exp": 100,
+        "silver": 60,
+        "crystals": 10,
+        "lore": "他本是边军，白露城一战后被征纹司收编，又成了弃子。"
+      }
+    ],
+    "encounters": [
+      {
+        "id": "enc_dlc_bianfeng_road",
+        "name": "霜叶村口·抢粮",
+        "kind": "story",
+        "enemies": ["en_dlc_bianfeng_raider", "en_dlc_bianfeng_raider", "en_dlc_bianfeng_archer"],
+        "background": "bg/ch1_road.svg",
+        "bonus": { "exp": 10, "silver": 8, "crystals": 1 },
+        "canFlee": false,
+        "music": "battle"
+      },
+      {
+        "id": "enc_dlc_bianfeng_boss",
+        "name": "断烽台·残烽",
+        "kind": "boss",
+        "enemies": ["en_dlc_bianfeng_tuya", "en_dlc_bianfeng_raider", "en_dlc_bianfeng_archer"],
+        "background": "bg/ch1_camp.svg",
+        "bonus": { "exp": 15, "silver": 12, "crystals": 3 },
+        "canFlee": false,
+        "music": "boss"
+      }
+    ],
+    "shops": [
+      {
+        "id": "shop_dlc_bianfeng",
+        "name": "霜叶村货担",
+        "keeper": "货郎·老周",
+        "greeting": "“针头线脑、伤药兽粮，挑担里都有。打尖还是赶路？”",
+        "stock": [
+          { "itemId": "it_herb" },
+          { "itemId": "it_pill" },
+          { "itemId": "it_dew" },
+          { "itemId": "it_calm" },
+          { "itemId": "it_revive" },
+          { "itemId": "it_feed" },
+          { "itemId": "it_fruit" },
+          { "itemId": "mat_iron" },
+          { "itemId": "it_dlc_bianfeng_salve" }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "ev_dlc_bianfeng_well",
+        "title": "霜叶村的老井",
+        "category": "奇遇",
+        "locationId": "loc_dlc_bianfeng_village",
+        "summary": "井里卡着半块磨盘，打不上水。村里人不敢去搬——残兵就在村口。",
+        "requires": { "flag": "dlc_bianfeng_started" },
+        "rewardText": "边关金创药 ×2、脉晶 ×6、修为 ×20",
+        "scenes": [
+          {
+            "type": "dialogue",
+            "bg": "bg/ch1_road.svg",
+            "title": "老井",
+            "lines": [
+              { "speaker": "narrator", "text": "井口卡着半块磨盘，井绳垂下去，只打上来半桶浑水。" },
+              { "speaker": "dlc_bianfeng_shuangbo", "text": "残兵占村那天，把磨盘推进了井里。没水，灶就生不了火，人也就熬不住。" },
+              { "speaker": "qingdai", "text": "让开让开，我来看看。" },
+              { "speaker": "narrator", "text": "青黛蹲下身，把井绳在手腕上绕了两圈：“你力气大，你下去推。我在上头拉。”" }
+            ]
+          },
+          {
+            "type": "choice",
+            "prompt": "怎么把磨盘弄出来？",
+            "options": [
+              {
+                "text": "跳下井，把磨盘顶起来。",
+                "effects": [{ "type": "flag", "key": "dlc_bianfeng_well_might" }],
+                "reply": [
+                  { "speaker": "narrator", "text": "井水冰得刺骨。云烬沉到井底，双肩抵住磨盘，闷哼一声——磨盘滚开了半圈，一线清水慢慢涌上来。" },
+                  { "speaker": "qingdai", "text": "看不出来啊，铸匠学徒的胳膊还挺好使。" }
+                ]
+              },
+              {
+                "text": "借脉术把井水引上来，先冲松井壁的泥。",
+                "effects": [{ "type": "flag", "key": "dlc_bianfeng_well_mai" }],
+                "reply": [
+                  { "speaker": "narrator", "text": "云烬把手探进井口。脉力顺着水线沉下去，井壁的浮泥簌簌落下，磨盘自己松动了一角。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "好俊的脉术！……村里三十年没见人使过了。" }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "dialogue",
+            "bg": "bg/ch1_road.svg",
+            "lines": [
+              { "speaker": "dlc_bianfeng_shuangbo", "text": "水清了。今晚总算能给娃娃们熬一锅热粥。" },
+              { "speaker": "narrator", "text": "霜伯舀起一瓢水，先洒了半瓢在井沿：“敬这口井。它养了霜叶村七代人。”" }
+            ]
+          },
+          {
+            "type": "reward",
+            "title": "霜叶村的老井",
+            "text": "霜伯从灶间摸出两个油纸包塞给你：“边军医官的方子，比什么都管用。别嫌旧。”\n\n获得「边关金创药」×2、脉晶 ×6。",
+            "effects": [
+              { "type": "flag", "key": "dlc_bianfeng_well" },
+              { "type": "item", "itemId": "it_dlc_bianfeng_salve", "qty": 2 },
+              { "type": "crystals", "amount": 6 },
+              { "type": "exp", "amount": 20 }
+            ]
+          }
+        ]
+      }
+    ],
+    "maps": [
+      {
+        "id": "map_dlc_bianfeng",
+        "chapterId": "dlc_bianfeng",
+        "name": "边陲烽火",
+        "subtitle": "霜叶村 · 断烽台",
+        "art": "bg/ch2_cliff.svg",
+        "desc": "灵山北境的边地，风里总带着一点焦味。",
+        "nodes": [
+          {
+            "id": "node_dlc_bianfeng_village",
+            "name": "霜叶村",
+            "subtitle": "最后一把烽火",
+            "x": 24,
+            "y": 66,
+            "kind": "village",
+            "locationId": "loc_dlc_bianfeng_village"
+          },
+          {
+            "id": "node_dlc_bianfeng_fort",
+            "name": "断烽台",
+            "subtitle": "征纹司残营",
+            "x": 74,
+            "y": 36,
+            "kind": "fort",
+            "locationId": "loc_dlc_bianfeng_fort",
+            "requires": { "flag": "dlc_bianfeng_scouted" }
+          }
+        ],
+        "paths": [["node_dlc_bianfeng_village", "node_dlc_bianfeng_fort"]]
+      }
+    ],
+    "locations": [
+      {
+        "id": "loc_dlc_bianfeng_village",
+        "mapId": "map_dlc_bianfeng",
+        "name": "霜叶村",
+        "subtitle": "灵山北境的小村",
+        "art": "bg/ch1_road.svg",
+        "desc": "灵山北境的小村。秋深了，霜叶红得像没熄尽的炭；村口那座断烽台，已经三十年没亮过火。",
+        "hotspots": [
+          {
+            "id": "hs_dlc_bianfeng_rest",
+            "name": "村口茶棚",
+            "service": "rest",
+            "restCost": 15,
+            "desc": "一碗热茶，一条长凳。歇一歇，再赶路。"
+          },
+          {
+            "id": "hs_dlc_bianfeng_shop",
+            "name": "霜叶村货担",
+            "service": "shop",
+            "shopId": "shop_dlc_bianfeng",
+            "desc": "货郎老周的担子，伤药、兽粮、铸材都有。"
+          },
+          {
+            "id": "hs_dlc_bianfeng_well",
+            "name": "村后的老井",
+            "eventId": "ev_dlc_bianfeng_well",
+            "requires": { "flag": "dlc_bianfeng_started" },
+            "desc": "井口被石块堵了半截，井绳却还是湿的。"
+          }
+        ]
+      },
+      {
+        "id": "loc_dlc_bianfeng_fort",
+        "mapId": "map_dlc_bianfeng",
+        "name": "断烽台",
+        "subtitle": "半截烽燧，半营残兵",
+        "art": "bg/ch1_camp.svg",
+        "desc": "半塌的烽燧，台基上还留着旧年的火痕。残兵把营帐扎在台下，把一村人的粮和火种都堆在了台上。",
+        "hotspots": []
+      }
+    ],
+    "chapters": [
+      {
+        "id": "dlc_bianfeng",
+        "order": 102,
+        "episodeLabel": "DLC 篇章",
+        "title": "边陲烽火",
+        "subtitle": "霜叶村 · 断烽台",
+        "tagline": "烽火可以断，灯不能灭。",
+        "description": "灵山北境的霜叶村，被一队征纹司残兵占了村口。他们要拿村里的烽火纹，去给白珩续什么“阵引”。云烬与青黛原只想借个宿，结果又管了一桩闲事。",
+        "mapId": "map_dlc_bianfeng",
+        "startLocationId": "loc_dlc_bianfeng_village",
+        "entryRequires": { "flag": "ch2_complete" },
+        "onEnter": [{ "type": "flag", "key": "dlc_bianfeng_started" }],
+        "onComplete": [{ "type": "flag", "key": "dlc_bianfeng_cleared" }],
+        "steps": [
+          {
+            "id": "dlc_bianfeng_s1",
+            "title": "霜叶村·残兵",
+            "hint": "听霜伯说完村里的难处，替霜叶村赶走抢粮的征纹司残兵。",
+            "locationId": "loc_dlc_bianfeng_village",
+            "onComplete": [{ "type": "flag", "key": "dlc_bianfeng_scouted" }],
+            "scenes": [
+              {
+                "type": "dialogue",
+                "bg": "bg/ch1_road.svg",
+                "title": "霜叶村",
+                "lines": [
+                  { "speaker": "narrator", "text": "离开赤崖营的第五日，云烬与青黛沿着山道往北。日头偏西时，山坳里露出一座小村——霜叶村，村口的枫树红得像没熄尽的炭。" },
+                  { "speaker": "narrator", "text": "村口没见着人，只听见粮仓那边传来吵嚷声。几个披着旧甲的人正把粮袋往板车上搬，为首的是个独眼汉子。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "住手！那是全村人过冬的口粮！" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "老东西，识相点。屠爷只要粮和烽火纹，留你们一条命。" },
+                  { "speaker": "qingdai", "text": "征纹司的甲？白露城都塌了，你们还替谁收粮？" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "替谁？替我们自己。……少废话，哪来的野丫头？" },
+                  { "speaker": "yunjin", "text": "路过的。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "两位客人，别管这闲事，快走——" },
+                  { "speaker": "yunjin", "text": "粮搬走了，你们吃什么？" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "……台子上还藏着半窖。可求您别为了我们，把命搭在这荒山野岭。" },
+                  { "speaker": "qingdai", "text": "你都说了是闲事，那就管到底。" }
+                ]
+              },
+              {
+                "type": "battle",
+                "encounterId": "enc_dlc_bianfeng_road",
+                "intro": [
+                  { "speaker": "narrator", "text": "独眼汉子啐了一口，抽刀在手。搬粮的残兵放下麻袋，抄起了刀和弩。霜伯把孩子往身后拢了拢。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "两个不知死活的东西。砍了！" }
+                ],
+                "winLines": [
+                  { "speaker": "narrator", "text": "板车翻了，粮袋滚了一地。独眼汉子见势不妙，带着剩下的残兵往村后的断烽台退去。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "他、他们往断烽台去了。那上头还藏着村里的烽火纹，祖上传下来的火种！" },
+                  { "speaker": "qingdai", "text": "那就追。别让他们跑了。" }
+                ]
+              },
+              {
+                "type": "dialogue",
+                "bg": "bg/ch1_road.svg",
+                "title": "断烽台",
+                "lines": [
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "两位侠士，老朽姓霜，村里人都叫我霜伯。那独眼的叫屠崖，原是边军，后来被征纹司收编，如今又成了没人要的残兵。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "他抢粮是假，要的是烽台里那截烽火纹。他说白珩娘娘要在灵山点一把大火，各处的烽台都得亮起来给她指路——霜叶村这把火，是最后一处没交出去的。" },
+                  { "speaker": "yunjin", "text": "烽火是给回家的人看的，不是给打仗的人看的。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "说得是啊。……可那火种要是落到他手里，这一村人的灯，就再也亮不起来了。" },
+                  { "speaker": "qingdai", "text": "云烬，走。趁他还没把火点起来。" },
+                  { "speaker": "narrator", "text": "断烽台立在村后的山梁上，半截台身已经塌了。台基上有火痕，像是很多年前烧过的。" }
+                ]
+              },
+              {
+                "type": "reward",
+                "title": "霜叶一饭",
+                "text": "霜伯从灶间端出两碗热汤，又摸出一只红绳编的护符：“没什么好谢的。这护符是村里娃娃编的，戴着暖和。”\n\n获得「霜叶护符」「边关金创药」×2。",
+                "effects": [
+                  { "type": "item", "itemId": "c_bianfeng", "qty": 1 },
+                  { "type": "item", "itemId": "it_dlc_bianfeng_salve", "qty": 2 },
+                  { "type": "crystals", "amount": 6 },
+                  { "type": "exp", "amount": 30 }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dlc_bianfeng_s2",
+            "title": "断烽台·残烽",
+            "hint": "上断烽台，击败残尉屠崖，把最后一把烽火点起来。",
+            "locationId": "loc_dlc_bianfeng_fort",
+            "onComplete": [{ "type": "flag", "key": "dlc_bianfeng_fire_lit" }],
+            "scenes": [
+              {
+                "type": "dialogue",
+                "bg": "bg/ch1_camp.svg",
+                "title": "断烽台",
+                "lines": [
+                  { "speaker": "narrator", "text": "断烽台半塌的台基上，堆着残兵抢来的粮袋和一口生锈的铁鼎。鼎里插着半截灰白的火绳——那就是霜叶村守了三十年的烽火纹。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "来得倒快。……你们懂什么？白露城塌了，征纹司把我们扔在这鬼地方。朝廷不发的饷，我们自己抢。" },
+                  { "speaker": "yunjin", "text": "抢粮可以忍。拿别人守了三十年的火去换你的饷，不行。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "少跟我讲大道理！我们也是边军，也守过国门。凭什么他们吃香喝辣，我们就得饿死在这？" },
+                  { "speaker": "qingdai", "text": "你们饿，村里人就不饿？" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "……把火种放下！谁也别想拿走！" },
+                  { "speaker": "narrator", "text": "他一把拽过铁鼎，火绳在风里抖了一下。断烽台下的残兵举起了刀弩。" }
+                ]
+              },
+              {
+                "type": "battle",
+                "encounterId": "enc_dlc_bianfeng_boss",
+                "intro": [
+                  { "speaker": "narrator", "text": "屠崖把铁鼎护在身后，重盾“咚”地砸在地上。台基下的残兵一拥而上。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "今天谁也别想活着下这座台！" },
+                  { "speaker": "yunjin", "text": "青黛，先清弩手。" },
+                  { "speaker": "qingdai", "text": "知道。你顾好自己。" }
+                ],
+                "winLines": [
+                  { "speaker": "narrator", "text": "铁鼎翻倒，火绳滚了出来，被云烬一把接住。屠崖半跪在地上，盾牌裂成了两半。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "……杀了我吧。反正回去也是死。" },
+                  { "speaker": "yunjin", "text": "没人要杀你。" },
+                  { "speaker": "narrator", "text": "云烬把火绳递到霜伯手里。老人捧着那半截灰白的绳，手抖得厉害：“……点得着。还点得着。”" },
+                  { "speaker": "narrator", "text": "火折子凑上去，火绳“噗”地亮了。一簇火光从断烽台顶升起来，风一吹，映红了半边山梁。" }
+                ]
+              },
+              {
+                "type": "dialogue",
+                "bg": "bg/ch1_road.svg",
+                "title": "烽火",
+                "lines": [
+                  { "speaker": "narrator", "text": "火光顺着山梁一路传下去，村里的人家一间一间亮起了灯。断烽台三十年没亮过火，今夜亮了。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "屠崖，你也是边军。边军点的烽火，为的是让走夜路的人有盏灯，不是给谁指路打仗。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "……我们连个能回去的地方都没有。" },
+                  { "speaker": "qingdai", "text": "灯亮着，路就还在。" },
+                  { "speaker": "narrator", "text": "霜伯盛了一碗热粥，放在屠崖面前。屠崖盯着那碗粥看了很久，伸手端起来，喝得很快，烫得直吸气。" },
+                  { "speaker": "dlc_bianfeng_tuya", "side": "right", "text": "……这火，你们别熄。" },
+                  { "speaker": "narrator", "text": "他把裂成两半的重盾靠在台基上，转身往山下走。残兵们你看看我，我看看你，也一个个放下了刀。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "两位，这刀是台子底下压了三十年的旧物——从前守烽人使的。你们带着它走，比留在这儿锈了强。" },
+                  { "speaker": "qingdai", "text": "我们该走了。再耽搁，天黑前到不了下一个渡口。" },
+                  { "speaker": "dlc_bianfeng_shuangbo", "text": "一路顺风。往后你们打哪来、回哪去，路过霜叶村，这儿的灯都给你们留着。" },
+                  { "speaker": "narrator", "text": "云烬把刀背在身后。下山的路上，断烽台的火光一直亮在身后，像谁在夜里举着一盏灯。" }
+                ]
+              },
+              {
+                "type": "reward",
+                "title": "边烽刀",
+                "text": "霜伯把从台基下起出的旧刀擦了又擦，双手递给你：“它守了三十年烽火，往后跟着你。烽火可以断，灯不能灭。”\n\n获得「边烽刀」。",
+                "effects": [
+                  { "type": "item", "itemId": "w_bianfeng", "qty": 1 },
+                  { "type": "crystals", "amount": 12 },
+                  { "type": "silver", "amount": 40 },
+                  { "type": "exp", "amount": 50 }
+                ]
+              }
+            ]
+          }
+        ],
+        "ending": {
+          "title": "烽火可以断，灯不能灭",
+          "quote": "“烽火是给回家的人看的，不是给打仗的人看的。”",
+          "lines": [
+            { "speaker": "narrator", "text": "下到山脚，云烬回头望了一眼。断烽台的火还亮着，把半边天都映暖了。" },
+            { "speaker": "qingdai", "text": "喂，路过的。管完这桩闲事，下一桩还管不管？" },
+            { "speaker": "yunjin", "text": "管。先把眼前的路走完。" },
+            { "speaker": "narrator", "text": "风从北边来，带着一点柴火味。长夜还长，灯也还亮着。" }
+          ]
+        }
+      }
+    ],
+    "codex": [
+      {
+        "id": "cx_dlc_bianfeng",
+        "category": "地理",
+        "title": "霜叶村与断烽台",
+        "order": 54,
+        "requires": { "flag": "dlc_bianfeng_scouted" },
+        "text": "灵山北境的小村。村后的断烽台原是边军传讯的烽燧，三十年前最后一任守烽人走后，就只剩半截台身。霜叶村人仍留着那截烽火纹——火点起来，走夜路的人就认得回家的方向。"
+      }
+    ]
+  }
+}

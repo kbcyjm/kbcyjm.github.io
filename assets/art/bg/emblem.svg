@@ -1,0 +1,132 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Emblem: ring, lance, ember -->
+<defs>
+  <linearGradient id="em-gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff3d2"/><stop offset=".28" stop-color="#f2ce8a"/><stop offset=".55" stop-color="#d5a052"/><stop offset=".8" stop-color="#9d7134"/><stop offset="1" stop-color="#6e4a20"/>
+  </linearGradient>
+  <linearGradient id="em-goldV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff3d2"/><stop offset=".35" stop-color="#f2ce8a"/><stop offset=".7" stop-color="#d5a052"/><stop offset="1" stop-color="#8a6029"/>
+  </linearGradient>
+  <linearGradient id="em-blade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff1cc"/><stop offset=".3" stop-color="#f2ce8a"/><stop offset=".62" stop-color="#d5a052"/><stop offset="1" stop-color="#8a6029"/>
+  </linearGradient>
+  <linearGradient id="em-flame" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcf9a"/><stop offset=".35" stop-color="#ff8657"/><stop offset=".72" stop-color="#e65b3e"/><stop offset="1" stop-color="#a82c20"/>
+  </linearGradient>
+  <radialGradient id="em-glow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ffd98f" stop-opacity=".55"/><stop offset=".45" stop-color="#f2a94e" stop-opacity=".24"/><stop offset="1" stop-color="#f2a94e" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="em-redGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ff8657" stop-opacity=".7"/><stop offset=".5" stop-color="#e65b3e" stop-opacity=".32"/><stop offset="1" stop-color="#e65b3e" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="em-ringHi" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fffbe9" stop-opacity=".95"/><stop offset=".45" stop-color="#fffbe9" stop-opacity="0"/><stop offset="1" stop-color="#fffbe9" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="em-core" cx=".42" cy=".36" r=".7">
+    <stop offset="0" stop-color="#fff8e6"/><stop offset=".45" stop-color="#ffd48c"/><stop offset="1" stop-color="#c63d2c"/>
+  </radialGradient>
+</defs>
+
+<g>
+  <!-- warm aura -->
+  <circle cx="256" cy="250" r="248" fill="url(#em-glow)" opacity=".6"/>
+  <circle cx="256" cy="246" r="128" fill="url(#em-glow)" opacity=".9"/>
+
+  <!-- outer ring with a gap at the bottom for the shaft -->
+  <path d="M208 442 A198 198 0 1 1 304 442" fill="none" stroke="#0a0d14" stroke-width="36" stroke-linecap="round" opacity=".92"/>
+  <path d="M208 442 A198 198 0 1 1 304 442" fill="none" stroke="url(#em-gold)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M208 442 A198 198 0 1 1 304 442" fill="none" stroke="url(#em-ringHi)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+  <path d="M184 430 A198 198 0 0 1 138 332" fill="none" stroke="#fffbe9" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+
+  <!-- inner engraved rings -->
+  <circle cx="256" cy="250" r="172" fill="none" stroke="#d5a052" stroke-width="3" opacity=".85"/>
+  <circle cx="256" cy="250" r="164" fill="none" stroke="#f2ce8a" stroke-width="1.4" opacity=".65" stroke-dasharray="2 8"/>
+  <circle cx="256" cy="250" r="152" fill="none" stroke="#d5a052" stroke-width="1.4" opacity=".45" stroke-dasharray="40 16"/>
+
+  <!-- ring studs (readable at small sizes) -->
+  <g fill="#ffe9bd" stroke="#0a0d14" stroke-width="3">
+    <path d="M256 26 L268 42 L256 58 L244 42 Z"/>
+    <path d="M44 250 L60 238 L76 250 L60 262 Z"/>
+    <path d="M436 250 L452 238 L468 250 L452 262 Z"/>
+  </g>
+  <g fill="#e65b3e" stroke="#0a0d14" stroke-width="2.4">
+    <circle cx="106" cy="98" r="8"/><circle cx="406" cy="98" r="8"/>
+  </g>
+
+  <!-- paired cloud scrolls hugging the lower ring -->
+  <g fill="none" stroke="url(#em-goldV)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M192 394 C160 384 140 358 146 332 C151 310 176 302 194 316 C210 329 207 356 187 360 C172 363 162 350 168 338"/>
+    <path d="M178 428 C132 424 100 398 92 366 C87 344 100 328 118 330"/>
+    <path d="M160 452 C120 456 78 438 58 408"/>
+    <path d="M320 394 C352 384 372 358 366 332 C361 310 336 302 318 316 C302 329 305 356 325 360 C340 363 350 350 344 338"/>
+    <path d="M334 428 C380 424 412 398 420 366 C425 344 412 328 394 330"/>
+    <path d="M352 452 C392 456 434 438 454 408"/>
+  </g>
+  <g fill="none" stroke="#fff3d2" stroke-width="2" stroke-linecap="round" opacity=".65">
+    <path d="M192 394 C160 384 140 358 146 332 C151 310 176 302 194 316"/>
+    <path d="M320 394 C352 384 372 358 366 332 C361 310 336 302 318 316"/>
+  </g>
+  <!-- small teal vein sparks on the scrolls -->
+  <g fill="#6bd6c8">
+    <circle cx="120" cy="386" r="3.4"/><circle cx="392" cy="386" r="3.4"/><circle cx="92" cy="432" r="2.6"/><circle cx="420" cy="432" r="2.6"/>
+  </g>
+
+  <!-- lance: shaft passes through the ring gap -->
+  <g>
+    <!-- dark outline for legibility on light grounds -->
+    <path d="M256 30 L286 140 L292 198 L278 218 L274 250 L238 250 L234 218 L220 198 L226 140 Z" fill="#0a0d14" stroke="#0a0d14" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M256 30 L286 140 L292 198 L278 218 L274 250 L238 250 L234 218 L220 198 L226 140 Z" fill="url(#em-blade)"/>
+    <path d="M256 44 L270 122 L274 190 L262 214 L258 244 L254 244 L250 214 L238 190 L242 122 Z" fill="#fff1cc" opacity=".55"/>
+    <path d="M256 38 L256 248" stroke="#7a5222" stroke-width="3.4" opacity=".85"/>
+    <path d="M256 46 L256 242" stroke="#fffbe9" stroke-width="1.6" opacity=".85"/>
+    <!-- barbs -->
+    <path d="M222 194 L200 210 L232 220 Z M290 194 L312 210 L280 220 Z" fill="url(#em-blade)" stroke="#0a0d14" stroke-width="4" stroke-linejoin="round"/>
+    <!-- shaft -->
+    <rect x="242" y="246" width="28" height="188" rx="5" fill="#0a0d14"/>
+    <rect x="246" y="248" width="20" height="182" rx="3" fill="url(#em-goldV)"/>
+    <path d="M252 254 L252 426" stroke="#fff3d2" stroke-width="2.2" opacity=".7"/>
+    <!-- grip bands -->
+    <g fill="#0a0d14" opacity=".9">
+      <rect x="240" y="286" width="32" height="8" rx="3"/><rect x="240" y="330" width="32" height="8" rx="3"/><rect x="240" y="374" width="32" height="8" rx="3"/>
+    </g>
+    <g fill="#ffe9bd" opacity=".9">
+      <rect x="243" y="288" width="26" height="2.4" rx="1.2"/><rect x="243" y="332" width="26" height="2.4" rx="1.2"/><rect x="243" y="376" width="26" height="2.4" rx="1.2"/>
+    </g>
+    <!-- rune ticks on the shaft -->
+    <g fill="none" stroke="#fff3d2" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+      <path d="M250 306 L256 299 L262 306 M250 314 L256 307 L262 314"/>
+      <path d="M250 350 L262 358 M262 350 L250 358"/>
+      <path d="M256 396 L262 402 L256 408 L250 402 Z"/>
+      <path d="M250 416 L262 416"/>
+    </g>
+    <!-- counterweight -->
+    <path d="M256 432 L280 462 L256 496 L232 462 Z" fill="#0a0d14" stroke="#0a0d14" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M256 436 L278 462 L256 490 L234 462 Z" fill="url(#em-gold)"/>
+    <path d="M256 446 L267 462 L256 478 L245 462 Z" fill="#c63d2c"/>
+    <circle cx="256" cy="462" r="4.4" fill="#fff3d2"/>
+  </g>
+
+  <!-- guard / crescent hilt -->
+  <path d="M204 244 C226 260 286 260 308 244" fill="none" stroke="#0a0d14" stroke-width="20" stroke-linecap="round"/>
+  <path d="M204 242 C226 258 286 258 308 242" fill="none" stroke="url(#em-gold)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M206 238 C228 252 284 252 306 238" fill="none" stroke="#fff7dd" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M198 236 C192 228 190 218 194 208 M314 236 C320 228 322 218 318 208" fill="none" stroke="#0a0d14" stroke-width="15" stroke-linecap="round"/>
+  <path d="M198 234 C192 226 190 218 194 208 M314 234 C320 226 322 218 318 208" fill="none" stroke="url(#em-gold)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- cinnabar ember / pupil: heart of the emblem -->
+  <circle cx="256" cy="246" r="78" fill="url(#em-redGlow)"/>
+  <path d="M256 178 C294 214 306 250 286 280 C274 298 264 306 256 318 C248 306 238 298 226 280 C206 250 218 214 256 178 Z" fill="#0a0d14" stroke="#0a0d14" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M256 186 C290 218 299 250 281 278 C270 294 261 301 256 311 C251 301 242 294 231 278 C213 250 222 218 256 186 Z" fill="url(#em-flame)"/>
+  <path d="M256 204 C274 226 280 246 270 264 C264 274 259 278 256 284 C253 278 248 274 242 264 C232 246 238 226 256 204 Z" fill="url(#em-core)"/>
+  <path d="M256 222 C264 236 265 250 256 262 C247 250 248 236 256 222 Z" fill="#7a1e18"/>
+  <path d="M256 230 C260 240 260 248 256 254 C252 248 252 240 256 230 Z" fill="#ffe9bd"/>
+  <ellipse cx="256" cy="236" rx="5" ry="8" fill="#fffbe9"/>
+  <!-- flame tongue tip -->
+  <path d="M242 208 C240 194 248 182 260 176 C256 188 263 196 260 208 Z" fill="#ffd48c" opacity=".9"/>
+  <!-- tiny rising sparks -->
+  <g fill="#ffe0a8">
+    <circle cx="210" cy="170" r="4"/><circle cx="304" cy="172" r="3.4"/><circle cx="232" cy="146" r="2.6"/><circle cx="282" cy="140" r="3"/>
+  </g>
+</g>
+</svg>

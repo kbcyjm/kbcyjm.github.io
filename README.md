@@ -1,6 +1,6 @@
 # 《魁拔：长夜将明》
 
-**KUAIBA: BEFORE THE DAWN** · 第四代魁拔战争背景的原创同人 2D 剧情向回合制 RPG **多端输入版 v1.1**
+**KUAIBA: BEFORE THE DAWN** · 第四代魁拔战争背景的原创同人 2D 剧情向回合制 RPG **存档迁移版 v1.2**
 
 > “纹耀可以定人的位子，却定不了人的脉。”
 
@@ -8,7 +8,7 @@
 
 魁拔 1035 年深秋，灵山北麓的烬河集。白身铸匠学徒**云烬**在师父陆九的炉火边长大，天生听得见脉的潮声，却因没有纹耀而被叫作“无纹的怪胎”。征纹司夜袭的那一夜，他抱着半块曲境铁、一枚温热的兽卵与一盏旧灯，和叛逃的雾妖抄录员**青黛**一起踏上长夜——从赤崖营到黑石渡，从雾堡到白露城，从万诗之海到灵山塔，直到冲天槊重燃、曲曲之境开启。
 
-**v1.1.0 多端输入版**在完整内容之上补齐 **标准手柄** 与 **触屏** 适配：手柄焦点导航与确认 / 返回、战斗选目标；手机横屏 / 竖屏、平板与触屏笔记本的紧凑排版、大点击目标与操作说明；原有键鼠方式全部保留。收录五章主线、22 个支线/悬赏事件、内置 DLC「星移之海·潮生」与可导入的外部 DLC 示例「边陲烽火」。十二脉门、脉术研习与六格编成、凡兵与脉器的攻守取舍、四只主线脉兽（外加 DLC 星鳐）、回合制战斗与三档难度。**全部内容离线可玩**：原创 TypeScript 战斗引擎、DOM/Canvas 界面、原创 SVG 场景/头像/立绘、WebAudio 实时合成的五声音阶配乐与音效。
+**v1.2.0 存档迁移版**在 v1.1 多端输入适配（标准手柄、触屏排版，键鼠方式保留）与完整内容之上，新增**存档逐槽导出、导入前预览与目标选择、覆盖确认**：可从标题页或游戏内导入 JSON 备份，换设备或清理浏览器后也能恢复旅程。收录五章主线、22 个支线/悬赏事件、内置 DLC「星移之海·潮生」与可导入的外部 DLC 示例「边陲烽火」。十二脉门、脉术研习与六格编成、凡兵与脉器的攻守取舍、四只主线脉兽（外加 DLC 星鳐）、回合制战斗与三档难度。**全部内容离线可玩**：原创 TypeScript 战斗引擎、DOM/Canvas 界面、原创 SVG 场景/头像/立绘、WebAudio 实时合成的五声音阶配乐与音效。
 
 > **同人声明**：《魁拔》原作版权归**青青树**所有。本作是**非商业同人作品**，与版权方无隶属关系；未使用任何原作动画截图、原声、既有美术素材。剧情、原创角色、程序、美术与音乐均为本作原创或原创再诠释。详见[制作方式与原创声明](#七制作方式与原创声明)及游戏内【制作与声明】。
 
@@ -34,7 +34,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 名称 | 《魁拔：长夜将明》（KUAIBA: BEFORE THE DAWN）**v1.1.0 多端输入版** |
+| 名称 | 《魁拔：长夜将明》（KUAIBA: BEFORE THE DAWN）**v1.2.0 存档迁移版** |
 | 类型 | 2D 剧情向回合制 RPG：绘卷式地图探索 + 对话选择 + 脉术构筑 + 脉兽养成 |
 | 背景 | 《魁拔》第四代魁拔战争末期（魁拔 1035 年深秋—冬），灵山军与神圣联盟的终局前夜 |
 | 主角 | 云烬（白身铸匠学徒）与青黛（叛逃的雾妖抄录员）；同伴与脉兽随剧情加入 |
@@ -44,8 +44,8 @@
 | 内容体量 | 6 章（五章主线 + 内置 DLC 1 章）· 6 地图 · 18 地点 · 25 事件 · 39 遭遇 · 54 敌人 · 145 脉术 · 31 装备 · 19 物品 · 5 脉兽 · 7 商店 · 38 图鉴条目；正文 **45,727 汉字**（含 DLC） |
 | 体验时长 | **设计目标约 5 小时**（含支线；DLC 另计）。按内容量模型估算：主线 3.4–4.7 小时（中位 4.0 小时）；含一次性支线 4–5.5 小时（中位 4.8 小时）；含全部支线与每章悬赏一次 4.3–5.8 小时（中位 5.1 小时）；另加内置 DLC 约 +0.4–0.6 小时（粗估）。**这是纸面估算，不是真人实测**，见[游戏设计文档 §8](docs/游戏设计文档.md) |
 | 技术栈 | TypeScript · esbuild 离线打包 · DOM / Canvas · 原创 SVG · WebAudio 实时合成 · localStorage 存档 |
-| 存档 | 单机浏览器 `localStorage`：1 个自动存档 + 3 个手动存档（可导出 JSON 备份）；存档结构 **v2**，v1.0 旧档读取时自动迁移 |
-| 版本管理 | Git `main` 分支 + 语义化版本标签（`v1.0.0` 基线、`v1.1.0` 当前）+ `CHANGELOG.md` + 存档结构 / 信封版本；见 [版本管理说明](docs/版本管理.md) |
+| 存档 | 单机浏览器 `localStorage`：1 个自动存档 + 3 个手动存档（可逐槽导出 JSON、从 JSON 备份导入并选择位置）；存档结构 **v2**，v1.0 旧档读取时自动迁移 |
+| 版本管理 | Git `main` 分支 + 语义化版本标签（`v1.0.0` 基线、`v1.1.0` 多端输入版、`v1.2.0` 当前存档迁移版）+ `CHANGELOG.md` + 存档结构 / 信封版本；见 [版本管理说明](docs/版本管理.md) |
 | 制作方式 | DeepSeek Harness 下的 **Agent Teams 多智能体协作**；非真人团队、非商业项目 |
 | 许可 | 代码与原创内容为本作制作组原创；《魁拔》原作版权归青青树；字体为 Noto Sans SC / Noto Serif SC（SIL OFL 1.1，许可见 [docs/字体许可.md](docs/字体许可.md) 与 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)） |
 
@@ -82,6 +82,7 @@ npm run test:sim            # 战役自动模拟（3 策略 × 5 种子，写 do
 npm run test:dlc            # DLC 自动通关模拟（真实引擎跑内置 DLC 全流程）
 npm run test:e2e            # 浏览器 E2E（需 4173 端口有最新 dist；Edge headless）
 npm run test:input          # v1.1 手柄 / 触屏专项 E2E（需 4173 端口有最新 dist）
+npm run test:save-transfer  # 存档导出 / 导入专项 E2E（需 4173 端口有最新 dist，37 项断言）
 npm run v:status            # 版本库状态 / 最近提交（无本机 Git 也可用，isomorphic-git）
 npm run v:log               # 查看提交历史与版本标签
 npm run v:verify            # 发布校验：版本号 / CHANGELOG / 干净工作区 / HEAD 标签一致
@@ -92,7 +93,7 @@ npm run check               # typecheck + test + build
 
 - `npm run dev` = `scripts/build.mjs` 构建一次 + `scripts/serve.mjs` 启动静态服务器；**每次改源码后要重新构建**（重新运行 `npm run dev` 或 `npm run build`）。
 - `npm run test:e2e` 实际执行 `node tests/e2e.mjs`，需要先在另一个终端让 `http://127.0.0.1:4173` 服务于**最新**的 `dist`；可用 `E2E_BASE` 改目标地址、`E2E_EDGE` 指定 Edge 路径、`E2E_ONLY=G1,G3` 只跑指定分组、`E2E_HEADED=1` 有头调试。结果写到 `docs/_qa/e2e-report.md`、`docs/_previews/e2e/results.json` 与截图（主项目截图带 `main_` 前缀）。
-- 浏览器端要求：较新的 Edge / Chrome（Chromium），启用 JavaScript。不支持 IE。v1.1 起触屏设备自动启用触屏排版，也可在【设置 → 操作与设备 → 触屏界面】选「开启 / 关闭」；完整验收范围与未覆盖项见 [v1.1 验收报告](docs/QA_REPORT_V1.1.md)。
+- 浏览器端要求：较新的 Edge / Chrome（Chromium），启用 JavaScript。不支持 IE。v1.1 起触屏设备自动启用触屏排版，也可在【设置 → 操作与设备 → 触屏界面】选「开启 / 关闭」；存档迁移功能见 [v1.2 验收报告](docs/QA_REPORT_V1.2.md)，输入适配范围见 [v1.1 验收报告](docs/QA_REPORT_V1.1.md)。
 - 直接改动 `src/` 后不重新构建，`dist/` 不会更新。
 - 更多面向玩家的操作与开荒建议见 [docs/玩法说明.md](docs/玩法说明.md)；DLC 格式与制作见 [docs/DLC_开发指南.md](docs/DLC_开发指南.md)。
 
@@ -197,7 +198,7 @@ npm run check               # typecheck + test + build
 ```text
 魁拔/
 ├─ README.md                    本文件
-├─ CHANGELOG.md                 版本更新日志（1.1.0 / 1.0.0）
+├─ CHANGELOG.md                 版本更新日志（1.2.0 / 1.1.0 / 1.0.0）
 ├─ package.json / package-lock.json / tsconfig.json
 ├─ 启动游戏.bat / 打开游戏（本地服务器）.bat     根目录启动脚本（启动游戏.bat 的构建副本也在 dist/）
 ├─ src/
@@ -232,6 +233,7 @@ npm run check               # typecheck + test + build
 │  ├─ battle.test.ts            64 项战斗引擎单元测试
 │  ├─ save.test.ts              6 项版本号一致性、存档 v1→v2 迁移与导入校验
 │  ├─ input-e2e.mjs             v1.1 手柄 / 触屏专项 E2E（62 项）
+│  ├─ save-transfer-e2e.mjs     存档逐槽导出、JSON 导入、覆盖确认与移动端专项 E2E（37 项）
 │  ├─ campaign-sim.mjs          战役自动模拟（真实引擎 + 内容，3 策略 × 5 种子）
 │  ├─ dlc-sim.mjs               DLC 自动通关模拟（内置 DLC 三步 + 回主线）
 │  ├─ e2e.mjs                   浏览器 E2E（Playwright + Edge headless，完整版流程）
@@ -265,7 +267,7 @@ npm run check               # typecheck + test + build
 - **界面与输入**：原生 DOM + CSS 特效（无前端框架）；SVG 场景/头像/立绘；`src/ui/input.ts` 统一轮询标准 Gamepad、管理焦点作用域与几何方向导航，并将触屏偏好同步到 `html.touch-ui`。`src/styles-input.css` 在不改动桌面排版的前提下提供手柄焦点环、操作说明弹层及横屏 / 竖屏 / 平板触屏布局。鼠标与键盘原有事件全部保留。
 - **音频**：`src/core/audio.ts` 以 WebAudio 实时合成五声音阶配乐（标题 / 地图 / 战斗 / Boss / 结局 / DLC 六轨）与 18 种音效；**无任何外部音频素材、无配音**。首次用户手势后解锁 `AudioContext`。
 - **打包**：esbuild 打成单文件 `game.js`；CSS 拼接为 `styles.css`；离线运行，无运行时网络请求、无外部 CDN。
-- **存档**：浏览器 `localStorage`；自动存档 + 3 手动槽 + 设置 + DLC 安装/启用状态；支持导出当前存档 JSON（**没有**游戏内导入 JSON 的入口，导入 / 迁移函数位于 `src/core/save.ts` 并由测试覆盖）。结构 v2 自动迁移 v1 旧档；导出信封带 `formatVersion: 2`、`gameVersion`、`exportedAt`。
+- **存档**：浏览器 `localStorage`；自动存档 + 3 手动槽 + 设置 + DLC 安装/启用状态。存档面板可导出当前旅程或任一已占用槽位、从本地 `.json` 备份导入；导入前展示来源、等级、章节、难度与时长，由玩家选择写入手动槽（标题页也可写入自动档），覆盖已有槽位前再次确认。游戏中导入不会打断当前旅程；损坏文件、未知格式、未来版本与超 2 MB 文件会被拒绝且不改动原存档。结构 v2 自动迁移 v1 旧档；导出信封带 `formatVersion: 2`、`gameVersion`、`exportedAt`。
 - **版本管理**：`src/core/version.ts` 统一版本常量；`scripts/version.mjs` 使用 isomorphic-git 读取 / 提交 / 打附注标签 / 校验发布，生成的 `.git` 与标准 Git 完全兼容；`CHANGELOG.md` 与 [版本管理说明](docs/版本管理.md) 记录发布与存档兼容策略。
 
 ### 7.3 原创与原著边界
@@ -279,17 +281,18 @@ npm run check               # typecheck + test + build
 
 ## 八、验收证据摘要
 
-> **v1.1 输入适配回归：2026-12-21 11:50（UTC+8）**；内容数据与数值校验沿用 11:06 冻结快照（v1.1 未改剧情 / 数值）。v1.1 详情见 [docs/QA_REPORT_V1.1.md](docs/QA_REPORT_V1.1.md)；v1.0 历史报告见 [docs/QA_REPORT.md](docs/QA_REPORT.md)；原始数据与复现步骤见 `docs/_qa/`。
+> **v1.2 存档迁移回归：2026-12-21 15:20（UTC+8）**；内容数据与数值校验沿用 11:06 冻结快照（v1.2 未改剧情 / 数值）。v1.2 详情见 [docs/QA_REPORT_V1.2.md](docs/QA_REPORT_V1.2.md)；v1.1 输入适配见 [docs/QA_REPORT_V1.1.md](docs/QA_REPORT_V1.1.md)；v1.0 历史报告见 [docs/QA_REPORT.md](docs/QA_REPORT.md)；原始数据与复现步骤见 `docs/_qa/`。
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
 | 内容校验 `npm run validate` | **0 error / 0 warning**；“可交付”；目录 6 章 / 6 地图 / 18 地点 / 25 事件 / 39 遭遇 / 54 敌人 / 145 脉术 / 31 装备 / 19 物品 / 5 脉兽 / 7 商店；flag 审计通过（136 设置 / 58 读取） | 命令输出；2026-12-21 11:06 复跑，见 `docs/_qa/_validate-latest.txt` |
 | 单元测试 `npm test` | **70 / 70 通过**：64 项战斗引擎（A 初始化/回合/胜负、B 伤害、C 技能与状态、D 冷却/脉能、E 召唤/脉兽 AI/逃跑/脉门全开、F 敌方 AI、G 奖励、H 道具、I 快照与非法行动/端到端）+ 6 项版本号一致性 / 存档 v1→v2 迁移 / 导出信封兼容 | `tests/battle.test.ts`、`tests/save.test.ts`（Node v26.15.0，约 0.25 s） |
 | 类型检查 `npm run typecheck` | **0 错**（exit 0） | 2026-12-21 11:50 复跑 |
-| 输入适配 E2E `npm run test:input` | **62 PASS / 0 FAIL**：手柄 26 项（标题 → 章节引言 → 舆图 → 设置 → 操作说明 → 地点 → 对白 → 回顾 → 战斗技能 → 选目标 → 战果前行动）；触屏 36 项（844×390 横屏、390×844 竖屏、1024×768 平板、触屏三档偏好、桌面强制开启、战斗布局与点按） | `tests/input-e2e.mjs`；[docs/_qa/input-e2e-report.md](docs/_qa/input-e2e-report.md)、`docs/_previews/input/` 22 张截图 |
+| 输入适配 E2E `npm run test:input` | **62 PASS / 0 FAIL**：手柄 26 项（标题 → 章节引言 → 舆图 → 设置 → 操作说明 → 地点 → 对白 → 回顾 → 战斗技能 → 选目标 → 战果前行动）；触屏 36 项（844×390 横屏、390×844 竖屏、1024×768 平板、触屏三档偏好、桌面强制开启、战斗布局与点按）。v1.2 回归重跑通过 | `tests/input-e2e.mjs`；[docs/_qa/input-e2e-report.md](docs/_qa/input-e2e-report.md)、`docs/_previews/input/` 22 张截图 |
+| 存档导出 / 导入 E2E `npm run test:save-transfer` | **37 PASS / 0 FAIL**：空档标题页导入入口、逐槽导出校验、清空本地存档后恢复、导入预览、游戏内只写手动槽、覆盖确认 / 取消、当前旅程不受影响、损坏 JSON / 未来版本 / 超大文件拒绝、导入自动档后直接继续、390×844 触屏布局与无页面异常 | `tests/save-transfer-e2e.mjs`；`docs/_previews/save-transfer/` 8 张截图 |
 | 战役自动模拟 `npm run test:sim` | **15 / 15 run 通关**（稳健 / 输出 / 省资源 × 5 种子）；525 场战斗全胜；8 Boss × 15 = 120 场全首试通过；0 重试、0 阵亡；35 场/run（主线 27 + 一次性支线 3 + 悬赏 5）；17 个一次性事件 + 5 悬赏全部可完成 | [docs/_qa/campaign-sim-report.md](docs/_qa/campaign-sim-report.md)（2026-12-21 11:06 定稿快照 `fbedb47b`，主线五章、标准难度、自动 bot，**非真人实测**） |
 | DLC 自动通关 `npm run test:dlc` | 真实引擎跑完内置 DLC「星移之海·潮生」全流程并回到主线；标准难度 3 场战斗全胜（s1、s2、Boss），`DLC SIMULATION PASSED` | `tests/dlc-sim.mjs`；[docs/_qa/campaign-sim-report.md](docs/_qa/campaign-sim-report.md) 另见 DLC 专项；`docs/_previews/dlc/` 的校验/模拟/E2E 脚本与报告 |
-| 浏览器回归 `npm run test:e2e` | **107 PASS / 0 FAIL / 6 INFO**（113 条断言，exit 0；2026-12-21 11:46 复跑）；0 次真实点击 DOM 兜底；34 项布局检查全过；新游戏 ch1_s1/s2 真实推进 + 4 场自动对局全胜；面板/存档/DLC/结局页/1366 与 `file://` 均通过 | `docs/_previews/e2e/results.json`（11:46 更新）、11:46 控制台日志与 `docs/_qa/e2e-report.md`（v1.0 版本文字说明）、`tests/e2e.mjs` |
+| 浏览器回归 `npm run test:e2e` | **107 PASS / 0 FAIL / 6 INFO**（113 条断言，exit 0；2026-12-21 15:10 在 v1.2 代码上复跑）；0 次真实点击 DOM 兜底；34 项布局检查全过；新游戏 ch1_s1/s2 真实推进 + 4 场自动对局全胜；面板/存档/DLC/结局页/1366 与 `file://` 均通过 | `docs/_previews/e2e/results.json`（15:10 更新）、`docs/_qa/e2e-report.md`、`tests/e2e.mjs` |
 | DLC 校验 / 模拟 / 专用 E2E | 内置与外部包校验通过；真实引擎通关模拟通过（星鳐、研习星潮引、重复悬赏、存档回退等）；DLC 专用 E2E 通过（导入、启停、进入、离开、脉兽面板） | [docs/_previews/dlc/validate-report.txt](docs/_previews/dlc/validate-report.txt)、[simulate-report.txt](docs/_previews/dlc/simulate-report.txt)、[e2e-report.txt](docs/_previews/dlc/e2e-report.txt) |
 | 离线直开 `dist/index.html` | **通过**：标题（无演示入口）→ 开始旅程 → 章节简介 → 第一章地图；本地字体/背景/存档正常；0 报错、0 失败请求 | E2E G10（`main_file_title_1600x900.png`、`main_file_map_1600x900.png`）与独立冒烟 [docs/_qa/file-smoke-main.png](docs/_qa/file-smoke-main.png) |
 | 美术与界面预览 | 48 张 SVG 齐备（16 背景 / 14 头像 / 18 立绘）；1600×900、1366×768 等界面截图与场景/角色拼图 | [docs/_previews/scenes/_contact-sheet.png](docs/_previews/scenes/_contact-sheet.png)、[cast/portraits_sheet.png](docs/_previews/cast/portraits_sheet.png)、[cast/sprites_sheet.png](docs/_previews/cast/sprites_sheet.png)、`docs/_previews/e2e/` |
@@ -302,7 +305,7 @@ npm run check               # typecheck + test + build
 
 - **画面**：美术为原创扁平编辑插画风 + 手工程序化 SVG（硬边色块、水墨层叠、渐变与光线），**不是**手绘厚涂、像素动画或 3D；战斗立绘为静态图 + CSS 动作与特效，无逐帧动画。除赤砚有独立进化立绘 `chiyan_e.svg` 外，其余脉兽进化复用基础立绘（换名与属性）。
 - **音频**：配乐与音效为 WebAudio 实时合成的五声音阶，**不是录音配乐**；无配音、无真人演唱；音色质量取决于浏览器音频实现。
-- **存档**：仅浏览器 `localStorage` 单机存档；**清除浏览器数据、换浏览器、换设备或换打开方式（file:// ↔ http://）都会丢失/看不到原存档**；无云存档。可导出 JSON 备份，但目前没有游戏内导入入口。隐私/无痕模式或存储受限时可能无法持久保存。
+- **存档**：仅浏览器 `localStorage` 单机存档；**清除浏览器数据、换浏览器、换设备或换打开方式（file:// ↔ http://）都会丢失/看不到原存档**；无云存档。可通过【导出】/【导入存档 JSON】手动迁移备份（每次一个存档位，上限约 2 MB）；DLC 扩展包本体不在备份内，目标环境需已安装对应 DLC，否则读取时会提示并安全退回主线。隐私/无痕模式或存储受限时可能无法持久保存。
 - **平台**：桌面 Chromium 为目标环境；v1.1 起支持标准手柄与触屏排版（Edge 桌面、844×390 手机横屏、390×844 竖屏、1024×768 平板均做过浏览器仿真验收）。**未在实体手柄、真实手机 / 平板上做实机手感、蓝牙延迟、软键盘、安全区与性能测试**；未在 Firefox / Safari 上做完整回归。非标准 / 仅 DirectInput / 第三方改键手柄可能不完整兼容。
 - **手柄 / 触屏限制**：手柄按标准 Gamepad 布局映射，不提供自定义键位、死区调节与陀螺仪；蓝牙手柄首次使用需先按一次键（浏览器限制）。触屏没有虚拟摇杆、双指缩放或自定义键位，以直接点按与滑动为主；手机竖屏可完整操作但战斗留白较多，推荐横屏。输入功能已做自动化验收（模拟手柄 + 触摸设备仿真），但它不等同于真人长时间试玩。
 - **时长**：“约 5 小时”是**设计目标与按内容量做的纸面估算**，不是真人实测（模型见设计文档 §8）。主线单独估算中位约 4.0 小时，低于 4.5–5.5 小时目标；含一次性支线中位约 4.8 小时；含全部支线与每章悬赏一次中位约 5.1 小时；另加内置 DLC 约 +0.4–0.6 小时（粗估）。实际体验因阅读速度、探索、战斗策略差异很大。
@@ -324,6 +327,7 @@ npm run check               # typecheck + test + build
 | [docs/游戏设计文档.md](docs/游戏设计文档.md) | 评审 / 开发者 / 后续维护 | 定位、世界观与原著边界、五章详细结构、全系统数值与公式、关卡与内容统计、UI/美术/音频、DLC 架构、时长估算、扩展路线、风险 |
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | 验收者 | 摘要、环境、测试矩阵、结果与数据、缺陷与修复记录、未覆盖与计划、复现命令 |
 | [docs/QA_REPORT_V1.1.md](docs/QA_REPORT_V1.1.md) | 验收者 | v1.1 手柄 / 触屏验收矩阵、截图索引、回归结果、未覆盖项与复现命令 |
+| [docs/QA_REPORT_V1.2.md](docs/QA_REPORT_V1.2.md) | 验收者 | v1.2 存档导出 / 导入验收矩阵、截图索引、兼容性、回归结果与复现命令 |
 | [CHANGELOG.md](CHANGELOG.md) / [docs/版本管理.md](docs/版本管理.md) | 玩家 / 维护者 | 版本更新日志、Git 分支与标签约定、三层版本号、存档迁移策略、发布流程 |
 | [docs/字体许可.md](docs/字体许可.md) | 分发 / 合规 | Noto 字体来源、内嵌版权信息、SIL OFL 1.1 全文、分发注意 |
 | [docs/DLC_开发指南.md](docs/DLC_开发指南.md) | DLC 作者 | `.kuiba.json` 完整格式、字段、条件/效果、校验、存档兼容、坑与示例 |

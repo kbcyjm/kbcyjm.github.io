@@ -3584,6 +3584,141 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
    十二、存档
    ========================================================================== */
 .save-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.save-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 18px;
+  margin-bottom: 9px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--gold-dim);
+  border-radius: 3px;
+  background: linear-gradient(120deg, rgba(24, 35, 52, 0.72), rgba(8, 13, 22, 0.74));
+}
+.save-transfer-words { flex: 1 1 360px; min-width: 0; }
+.save-transfer-words p { margin-top: 2px; font-size: 0.69rem; line-height: 1.7; color: var(--muted); }
+.save-transfer-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
+.save-transfer-actions .btn { padding: 6px 12px; font-size: 0.76rem; }
+.save-message {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.74rem;
+  line-height: 1.65;
+}
+.save-message b { flex: none; font-weight: 600; letter-spacing: 0.06em; }
+.save-message--good { color: var(--paper-2); border-color: rgba(222, 177, 106, 0.36); background: rgba(222, 177, 106, 0.07); }
+.save-message--good b { color: var(--gold-bright); }
+.save-message--bad { color: #ffd1c3; border-color: rgba(224, 97, 75, 0.48); background: rgba(119, 37, 28, 0.24); }
+.save-message--bad b { color: #ffb29f; }
+.save-import-preview {
+  margin-bottom: 10px;
+  padding: 11px 13px 12px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: 3px;
+  background: linear-gradient(150deg, rgba(33, 45, 64, 0.82), rgba(8, 13, 23, 0.88));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+.save-import-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.save-import-title { display: flex; align-items: center; gap: 7px; flex: 1 1 250px; min-width: 0; }
+.save-import-title > b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+}
+.save-import-title .tag { flex: none; font-size: 0.56rem; padding: 1px 5px; }
+.save-import-head .text-btn { flex: none; font-size: 0.68rem; }
+.save-import-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 16px;
+  padding: 7px 0 8px;
+}
+.save-import-chapter {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+}
+.save-import-summary .save-stats { justify-content: flex-end; }
+.save-import-source {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 0.64rem;
+  line-height: 1.65;
+  color: var(--dim);
+}
+.save-import-source em { font-style: normal; color: var(--gold); }
+.save-import-target-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; margin-bottom: 6px; }
+.save-import-target-head b { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--paper-2); }
+.save-import-target-head small { font-size: 0.62rem; line-height: 1.6; color: var(--muted); }
+.save-import-targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.save-import-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 9px;
+  text-align: left;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background: rgba(7, 12, 21, 0.68);
+  color: var(--paper-2);
+  transition: all 0.2s var(--ease);
+}
+.save-import-target:hover,
+.save-import-target:focus-visible { border-color: var(--gold-bright); background: rgba(222, 177, 106, 0.1); transform: translateY(-1px); }
+.save-import-target.is-occupied { border-color: rgba(222, 177, 106, 0.3); }
+.sit-slot {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 0.58rem;
+  color: var(--gold);
+  background: rgba(5, 9, 16, 0.5);
+}
+.sit-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.sit-words b { font-family: var(--font-serif); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; color: var(--paper); }
+.sit-words small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.61rem; line-height: 1.55; color: var(--muted); }
+.save-import-target.is-occupied .sit-words small { color: #d8ad95; }
+.sit-arrow { flex: none; font-family: var(--font-serif); font-size: 0.9rem; color: var(--gold-dim); }
+.save-import-target:hover .sit-arrow { color: var(--gold-bright); }
 .save-card {
   position: relative;
   display: flex;
@@ -4262,7 +4397,18 @@ body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after 
   .codex-equip-list, .lore-list, .shop-list { max-height: 240px; }
   .about-grid, .settings-layout { grid-template-columns: 1fr; }
   .save-grid { grid-template-columns: 1fr; }
+  .save-import-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .save-import-summary { grid-template-columns: 1fr; gap: 3px; }
+  .save-import-summary .save-stats { justify-content: flex-start; }
   .beast-codex-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .save-transfer { align-items: stretch; flex-direction: column; }
+  .save-transfer-words { flex: 0 0 auto; }
+  .save-transfer-actions .btn { flex: 1; justify-content: center; }
+  .save-import-preview { padding: 9px 10px 10px; }
+  .save-import-targets { grid-template-columns: 1fr; }
+  .save-actions .text-btn { margin-left: 0; }
 }
 @media (max-height: 690px) {
   .panel-head { padding-top: 14px; padding-bottom: 10px; }
